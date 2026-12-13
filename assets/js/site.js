@@ -238,6 +238,28 @@
     show(0);
   }
 
+  /* ---------- Background videos: play only on screen, respect motion and data preferences ---------- */
+  const vids = $$("video[data-play]");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  let userPaused = store.get("crown-video-paused", false);
+  const toggles = $$(".video-toggle");
+  const setToggle = () => toggles.forEach((t) => { t.setAttribute("aria-pressed", String(userPaused)); t.setAttribute("aria-label", userPaused ? "Play background video" : "Pause background video"); });
+  const tryPlay = (v) => { if (calm || userPaused) return; if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  if (calm) toggles.forEach((t) => { t.hidden = true; });
+  setToggle();
+  if ("IntersectionObserver" in window) {
+    const vo = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) tryPlay(en.target); else en.target.pause(); }), { threshold: 0.2 });
+    vids.forEach((v) => vo.observe(v));
+  } else vids.forEach(tryPlay);
+  toggles.forEach((t) => t.addEventListener("click", () => {
+    userPaused = !userPaused; store.set("crown-video-paused", userPaused); setToggle();
+    vids.forEach((v) => { if (userPaused) v.pause(); else { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) tryPlay(v); } });
+  }));
+  document.addEventListener("visibilitychange", () => vids.forEach((v) => {
+    if (document.hidden) { v.pause(); return; }
+    const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) tryPlay(v);
+  }));
+
   /* Copy buttons (phone, email) */
   $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); toast(`Copied ${b.dataset.copy}`); } catch { /* ignore */ }

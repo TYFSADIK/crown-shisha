@@ -1,70 +1,297 @@
 {
   "services": [
-    { "slug": "corporate-events", "name": "Corporate Event Shisha Catering", "short": "Corporate events", "icon": "building", "kicker": "Business events",
+    {
+      "slug": "corporate-events",
+      "name": "Corporate Event Shisha Catering",
+      "short": "Corporate events",
+      "icon": "building",
+      "kicker": "Business events",
       "summary": "Discreet, upscale shisha service for product launches, client nights, holiday parties and networking events.",
-      "points": ["Uniformed, professional attendants", "Brand-friendly presentation", "Invoices for your company", "Flexible timing around your agenda"] },
-    { "slug": "weddings", "name": "Wedding Shisha Catering", "short": "Weddings", "icon": "heart", "kicker": "Weddings and engagements",
+      "points": [
+        "Uniformed, professional attendants",
+        "Brand-friendly presentation",
+        "Invoices for your company",
+        "Flexible timing around your agenda"
+      ],
+      "media": "corporate-events"
+    },
+    {
+      "slug": "weddings",
+      "name": "Wedding Shisha Catering",
+      "short": "Weddings",
+      "icon": "heart",
+      "kicker": "Weddings and engagements",
       "summary": "Elegant shisha lounges for receptions, mehndis, sangeets, walimas and engagement parties, styled to match your day.",
-      "points": ["Styled lounge setups", "Flavours chosen with you", "Bridal party packages", "Photo-friendly presentation"] },
-    { "slug": "private-parties", "name": "Private Party Shisha Catering", "short": "Private parties", "icon": "cake", "kicker": "Celebrations",
+      "points": [
+        "Styled lounge setups",
+        "Flavours chosen with you",
+        "Bridal party packages",
+        "Photo-friendly presentation"
+      ],
+      "media": "weddings"
+    },
+    {
+      "slug": "private-parties",
+      "name": "Private Party Shisha Catering",
+      "short": "Private parties",
+      "icon": "cake",
+      "kicker": "Celebrations",
       "summary": "Birthdays, anniversaries, graduations and backyard nights turned into a relaxed lounge experience at home.",
-      "points": ["Setup at your home or venue", "Attendant keeps every shisha fresh", "Extended hours available", "Cleanup included"] },
-    { "slug": "custom-events", "name": "Custom and Cultural Event Shisha Catering", "short": "Custom events", "icon": "sparkles", "kicker": "Special occasions",
+      "points": [
+        "Setup at your home or venue",
+        "Attendant keeps every shisha fresh",
+        "Extended hours available",
+        "Cleanup included"
+      ],
+      "media": "private-parties"
+    },
+    {
+      "slug": "custom-events",
+      "name": "Custom and Cultural Event Shisha Catering",
+      "short": "Custom events",
+      "icon": "sparkles",
+      "kicker": "Special occasions",
       "summary": "Eid and Diwali gatherings, festivals, film and photo shoots, brand activations and anything else you're planning.",
-      "points": ["Bespoke service design", "Event coordination support", "Venue setup assistance", "Post-event cleanup"] }
+      "points": [
+        "Bespoke service design",
+        "Event coordination support",
+        "Venue setup assistance",
+        "Post-event cleanup"
+      ],
+      "media": "custom-events-cta"
+    }
   ],
   "packages": [
-    { "id": "essential", "name": "Essential", "for": "Perfect for intimate gatherings", "shishas": 10, "hours": "4", "hours_label": "Hours", "staff": "1 attendant",
-      "features": ["10 professional shishas", "Premium flavour selection", "4 hours of service", "1 professional attendant", "Setup and cleanup included"] },
-    { "id": "premium", "name": "Premium", "for": "Ideal for special celebrations", "shishas": 15, "hours": "6", "hours_label": "Hours", "staff": "2 attendants", "featured": true,
-      "features": ["15 premium shishas", "Extended flavour menu", "6 hours of service", "2 professional attendants", "Decorative setup themes", "Event coordination support", "Setup and cleanup included"] },
-    { "id": "executive", "name": "Executive", "for": "For large-scale events", "shishas": 20, "hours": "Full", "hours_label": "Day of service", "staff": "Dedicated event manager",
-      "features": ["20 premium shishas", "Exclusive flavour collection", "Full-day service", "Dedicated event manager", "Custom branding options", "VIP service areas", "Photography coordination", "Setup and cleanup included"] }
+    {
+      "id": "essential",
+      "name": "Essential",
+      "for": "Perfect for intimate gatherings",
+      "shishas": 10,
+      "hours": "4",
+      "hours_label": "Hours",
+      "staff": "1 attendant",
+      "features": [
+        "10 professional shishas",
+        "Premium flavour selection",
+        "4 hours of service",
+        "1 professional attendant",
+        "Setup and cleanup included"
+      ]
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "for": "Ideal for special celebrations",
+      "shishas": 15,
+      "hours": "6",
+      "hours_label": "Hours",
+      "staff": "2 attendants",
+      "featured": true,
+      "features": [
+        "15 premium shishas",
+        "Extended flavour menu",
+        "6 hours of service",
+        "2 professional attendants",
+        "Decorative setup themes",
+        "Event coordination support",
+        "Setup and cleanup included"
+      ]
+    },
+    {
+      "id": "executive",
+      "name": "Executive",
+      "for": "For large-scale events",
+      "shishas": 20,
+      "hours": "Full",
+      "hours_label": "Day of service",
+      "staff": "Dedicated event manager",
+      "features": [
+        "20 premium shishas",
+        "Exclusive flavour collection",
+        "Full-day service",
+        "Dedicated event manager",
+        "Custom branding options",
+        "VIP service areas",
+        "Photography coordination",
+        "Setup and cleanup included"
+      ]
+    }
   ],
   "compare": [
-    ["Shishas", "10", "15", "20"],
-    ["Service time", "4 hours", "6 hours", "Full day"],
-    ["Attendants", "1", "2", "Team + event manager"],
-    ["Flavour menu", "Premium selection", "Extended menu", "Exclusive collection"],
-    ["Setup and cleanup", "yes", "yes", "yes"],
-    ["Decorative setup themes", "no", "yes", "yes"],
-    ["Event coordination", "no", "yes", "yes"],
-    ["Custom branding", "no", "no", "yes"],
-    ["VIP service areas", "no", "no", "yes"],
-    ["Photography coordination", "no", "no", "yes"]
+    [
+      "Shishas",
+      "10",
+      "15",
+      "20"
+    ],
+    [
+      "Service time",
+      "4 hours",
+      "6 hours",
+      "Full day"
+    ],
+    [
+      "Attendants",
+      "1",
+      "2",
+      "Team + event manager"
+    ],
+    [
+      "Flavour menu",
+      "Premium selection",
+      "Extended menu",
+      "Exclusive collection"
+    ],
+    [
+      "Setup and cleanup",
+      "yes",
+      "yes",
+      "yes"
+    ],
+    [
+      "Decorative setup themes",
+      "no",
+      "yes",
+      "yes"
+    ],
+    [
+      "Event coordination",
+      "no",
+      "yes",
+      "yes"
+    ],
+    [
+      "Custom branding",
+      "no",
+      "no",
+      "yes"
+    ],
+    [
+      "VIP service areas",
+      "no",
+      "no",
+      "yes"
+    ],
+    [
+      "Photography coordination",
+      "no",
+      "no",
+      "yes"
+    ]
   ],
   "reviews": [
-    { "quote": "Crown Shisha Catering exceeded our expectations for our corporate event. The service was impeccable, staff professional, and the setup was absolutely stunning. Our clients were thoroughly impressed.", "name": "Sarah Mitchell", "role": "Event Director, Tech Solutions Inc.", "event": "Corporate event" },
-    { "quote": "Our wedding was made even more special by Crown Shisha's elegant service. The attention to detail and professional presentation complemented our celebration perfectly. Highly recommended!", "name": "Michael & Jessica Rodriguez", "role": "Wedding clients", "event": "Wedding" },
-    { "quote": "Professional, reliable, and exceptional quality. Crown Shisha Catering has been our go-to for multiple events. Their team consistently delivers outstanding service that our guests always remember.", "name": "David Chen", "role": "Private event host", "event": "Private parties" }
+    {
+      "quote": "Crown Shisha Catering exceeded our expectations for our corporate event. The service was impeccable, staff professional, and the setup was absolutely stunning. Our clients were thoroughly impressed.",
+      "name": "Sarah Mitchell",
+      "role": "Event Director, Tech Solutions Inc.",
+      "event": "Corporate event"
+    },
+    {
+      "quote": "Our wedding was made even more special by Crown Shisha's elegant service. The attention to detail and professional presentation complemented our celebration perfectly. Highly recommended!",
+      "name": "Michael & Jessica Rodriguez",
+      "role": "Wedding clients",
+      "event": "Wedding"
+    },
+    {
+      "quote": "Professional, reliable, and exceptional quality. Crown Shisha Catering has been our go-to for multiple events. Their team consistently delivers outstanding service that our guests always remember.",
+      "name": "David Chen",
+      "role": "Private event host",
+      "event": "Private parties"
+    }
   ],
   "faq": [
-    { "group": "Booking", "items": [
-      { "q": "How do I book Crown Shisha Catering?", "a": "Send a request through the booking form on our contact page, call or text +1 (647) 906-9995, or email book@crownshisha.ca. Tell us the date, location, number of guests and how long you want service, and we'll reply with a quote." },
-      { "q": "How far in advance should I book?", "a": "Two to four weeks ahead is ideal, and earlier for summer Saturdays, wedding season and holidays such as Eid, Diwali and New Year's Eve. We also take last-minute bookings when we have staff and equipment free, so it's always worth asking." },
-      { "q": "How much does shisha catering cost?", "a": "Pricing depends on the package, the number of shishas, the length of service, the date and the travel distance. Every event is quoted individually. Request a quote and you'll get a clear price with no surprises." },
-      { "q": "Which package should I choose?", "a": "As a guide: Essential (10 shishas, 4 hours, 1 attendant) suits intimate gatherings, Premium (15 shishas, 6 hours, 2 attendants) suits most weddings and celebrations, and Executive (20 shishas, full day, dedicated event manager) suits large or long events. The package planner on our packages page gives a recommendation for your guest count and hours." },
-      { "q": "Can I customise a package?", "a": "Yes. Packages are a starting point. We can add shishas, attendants or hours, or build a custom setup for your event." }
-    ]},
-    { "group": "On the day", "items": [
-      { "q": "What's included in the service?", "a": "Every package includes the shishas, flavours, coals, hoses with disposable tips, professional attendants who prepare and refresh every shisha throughout the event, full setup before guests arrive and complete cleanup afterwards." },
-      { "q": "Do your attendants stay for the whole event?", "a": "Yes. Attendants stay for the full service time to light, refresh and swap flavours, manage coals safely and keep the lounge area tidy." },
-      { "q": "How much space and setup time do you need?", "a": "We usually arrive 45 to 60 minutes before service starts. A shisha lounge needs a well-ventilated area, ideally outdoors, on a patio or in a large open space with airflow. We'll confirm the details with you or your venue before the event." },
-      { "q": "Is shisha hygienic for guests?", "a": "Every guest gets their own disposable mouth tip, and our equipment is cleaned and prepared between events." }
-    ]},
-    { "group": "Venues and rules", "items": [
-      { "q": "Can you set up at any venue?", "a": "We serve private homes, backyards, rented halls, estates and outdoor venues. Rules about shisha in enclosed public spaces and licensed venues vary by city and venue in Ontario, so we always check with your venue before the event and help you find the right spot." },
-      { "q": "Is there an age requirement?", "a": "Yes. Shisha service is only for guests aged 19 and older, the legal age in Ontario. Our attendants may ask for ID and will not serve anyone under 19." },
-      { "q": "Do you work outdoors and in winter?", "a": "Yes. We work outdoors through spring, summer and fall, and in winter we can set up in suitable well-ventilated spaces such as heated tents or garages with good airflow, subject to venue rules." }
-    ]},
-    { "group": "Flavours", "items": [
-      { "q": "Which flavours do you offer?", "a": "Our menu covers three collections: Fruity Elegance (such as Double Apple Reserve, Purple Majesty Grape and Summer Harvest Watermelon), Mint & Fresh (such as Premium Gum Mint and Pure Spearmint Reserve) and Specialty Blends (such as Luxury Rose 66, Signature Lady Killer and Traditional Pan). See the full flavour menu for every option." },
-      { "q": "Can I choose flavours ahead of time?", "a": "Yes. Use 'Add to my mix' on the flavour menu to pick up to three favourites, and they'll be added to your booking request automatically. We can also recommend a mix for your crowd." },
-      { "q": "Do you offer seasonal or custom blends?", "a": "Yes. Ask about seasonal specials and custom flavour combinations to match your event's theme or colours." }
-    ]},
-    { "group": "Areas and travel", "items": [
-      { "q": "Which areas do you serve?", "a": "We serve Toronto and the whole Greater Toronto Area, including Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Oshawa, Whitby, Milton, Newmarket and Aurora. Events further out can be arranged; just ask." },
-      { "q": "Do you charge for travel?", "a": "Travel within the core GTA is generally included in your quote. Events further away may include a travel charge, which we'll always state clearly in your quote." }
-    ]}
+    {
+      "group": "Booking",
+      "items": [
+        {
+          "q": "How do I book Crown Shisha Catering?",
+          "a": "Send a request through the booking form on our contact page, call or text +1 (647) 906-9995, or email book@crownshisha.ca. Tell us the date, location, number of guests and how long you want service, and we'll reply with a quote."
+        },
+        {
+          "q": "How far in advance should I book?",
+          "a": "Two to four weeks ahead is ideal, and earlier for summer Saturdays, wedding season and holidays such as Eid, Diwali and New Year's Eve. We also take last-minute bookings when we have staff and equipment free, so it's always worth asking."
+        },
+        {
+          "q": "How much does shisha catering cost?",
+          "a": "Pricing depends on the package, the number of shishas, the length of service, the date and the travel distance. Every event is quoted individually. Request a quote and you'll get a clear price with no surprises."
+        },
+        {
+          "q": "Which package should I choose?",
+          "a": "As a guide: Essential (10 shishas, 4 hours, 1 attendant) suits intimate gatherings, Premium (15 shishas, 6 hours, 2 attendants) suits most weddings and celebrations, and Executive (20 shishas, full day, dedicated event manager) suits large or long events. The package planner on our packages page gives a recommendation for your guest count and hours."
+        },
+        {
+          "q": "Can I customise a package?",
+          "a": "Yes. Packages are a starting point. We can add shishas, attendants or hours, or build a custom setup for your event."
+        }
+      ]
+    },
+    {
+      "group": "On the day",
+      "items": [
+        {
+          "q": "What's included in the service?",
+          "a": "Every package includes the shishas, flavours, coals, hoses with disposable tips, professional attendants who prepare and refresh every shisha throughout the event, full setup before guests arrive and complete cleanup afterwards."
+        },
+        {
+          "q": "Do your attendants stay for the whole event?",
+          "a": "Yes. Attendants stay for the full service time to light, refresh and swap flavours, manage coals safely and keep the lounge area tidy."
+        },
+        {
+          "q": "How much space and setup time do you need?",
+          "a": "We usually arrive 45 to 60 minutes before service starts. A shisha lounge needs a well-ventilated area, ideally outdoors, on a patio or in a large open space with airflow. We'll confirm the details with you or your venue before the event."
+        },
+        {
+          "q": "Is shisha hygienic for guests?",
+          "a": "Every guest gets their own disposable mouth tip, and our equipment is cleaned and prepared between events."
+        }
+      ]
+    },
+    {
+      "group": "Venues and rules",
+      "items": [
+        {
+          "q": "Can you set up at any venue?",
+          "a": "We serve private homes, backyards, rented halls, estates and outdoor venues. Rules about shisha in enclosed public spaces and licensed venues vary by city and venue in Ontario, so we always check with your venue before the event and help you find the right spot."
+        },
+        {
+          "q": "Is there an age requirement?",
+          "a": "Yes. Shisha service is only for guests aged 19 and older, the legal age in Ontario. Our attendants may ask for ID and will not serve anyone under 19."
+        },
+        {
+          "q": "Do you work outdoors and in winter?",
+          "a": "Yes. We work outdoors through spring, summer and fall, and in winter we can set up in suitable well-ventilated spaces such as heated tents or garages with good airflow, subject to venue rules."
+        }
+      ]
+    },
+    {
+      "group": "Flavours",
+      "items": [
+        {
+          "q": "Which flavours do you offer?",
+          "a": "Our menu covers three collections: Fruity Elegance (such as Double Apple Reserve, Purple Majesty Grape and Summer Harvest Watermelon), Mint & Fresh (such as Premium Gum Mint and Pure Spearmint Reserve) and Specialty Blends (such as Luxury Rose 66, Signature Lady Killer and Traditional Pan). See the full flavour menu for every option."
+        },
+        {
+          "q": "Can I choose flavours ahead of time?",
+          "a": "Yes. Use 'Add to my mix' on the flavour menu to pick up to three favourites, and they'll be added to your booking request automatically. We can also recommend a mix for your crowd."
+        },
+        {
+          "q": "Do you offer seasonal or custom blends?",
+          "a": "Yes. Ask about seasonal specials and custom flavour combinations to match your event's theme or colours."
+        }
+      ]
+    },
+    {
+      "group": "Areas and travel",
+      "items": [
+        {
+          "q": "Which areas do you serve?",
+          "a": "We serve Toronto and the whole Greater Toronto Area, including Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Oshawa, Whitby, Milton, Newmarket and Aurora. Events further out can be arranged; just ask."
+        },
+        {
+          "q": "Do you charge for travel?",
+          "a": "Travel within the core GTA is generally included in your quote. Events further away may include a travel charge, which we'll always state clearly in your quote."
+        }
+      ]
+    }
   ]
 }

@@ -69,6 +69,8 @@ ICONS = {
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
     "whatsapp": '<path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19L4 20Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1a4 4 0 0 1-2.4-2.4l1-1-1-2L9 8.5Z"/>',
     "wind": '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+    "pause": '<path d="M9 5v14M15 5v14"/>',
+    "play": '<path d="M7 4.5v15l12-7.5-12-7.5Z"/>',
     "cap": '<path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
 }
 
@@ -127,12 +129,41 @@ def stats_html() -> str:
     return f'<div class="stats reveal">{items}</div>'
 
 
+def video(name: str, cls: str = "", eager: bool = False) -> str:
+    """A muted, looping background video. It plays only while on screen
+    (see site.js), and shows its poster image to visitors who prefer
+    reduced motion or are saving data."""
+    src = f"/assets/media/{name}"
+    return (
+        f'<div class="media {cls}"><video class="media-video" muted loop playsinline disablepictureinpicture '
+        f'preload="{"auto" if eager else "none"}" poster="{src}.webp" aria-hidden="true" tabindex="-1" data-play{" data-eager" if eager else ""}>'
+        f'<source src="{src}.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\'><source src="{src}.mp4" type="video/mp4"></video></div>'
+    )
+
+
+def video_toggle() -> str:
+    return (f'<button type="button" class="icon-btn video-toggle" aria-label="Pause background video" aria-pressed="false">'
+            f'{icon("pause", "icon i-pause")}{icon("play", "icon i-play")}</button>')
+
+
+REEL = [
+    ("attendants-how-it-works", "Coals prepared with care", "Natural coals heated properly and handled safely by your attendant."),
+    ("flavour-menu", "Bowls packed by hand", "Every bowl is packed fresh with your chosen flavours."),
+    ("attendant-deliver", "Served to your guests", "Fresh shishas brought out and swapped all event long."),
+]
+
+
+def reel() -> str:
+    tiles = "".join(f'<figure class="reel-tile reveal">{video(n, "media-tall")}<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for n, t, d in REEL)
+    return f'<div class="reel">{tiles}</div>'
+
+
 def service_cards(link_base: str = "/services/") -> str:
     out = []
     for s in CONTENT["services"]:
         pts = "".join(f"<li>{icon('check')}{e(p)}</li>" for p in s["points"])
         out.append(
-            f'<article class="card card-link reveal"><div class="card-icon">{icon(s["icon"])}</div>'
+            f'<article class="card card-link card-has-media reveal">{video(s["media"], "card-media")}<div class="card-icon">{icon(s["icon"])}</div>'
             f'<span class="kicker">{e(s["kicker"])}</span>'
             f'<h3><a class="stretched" href="{link_base}{s["slug"]}/">{e(s["short"])}</a></h3>'
             f'<p class="muted">{e(s["summary"])}</p><ul class="checks">{pts}</ul>'
@@ -283,7 +314,7 @@ def areas_html() -> str:
 
 def cta(title: str = "Ready to plan your shisha lounge?", text: str = "Tell us about your event and we'll send a tailored quote, usually the same day.") -> str:
     return (
-        f'<section class="section"><div class="wrap"><div class="cta-band reveal"><div><h2>{e(title)}</h2><p>{e(text)}</p></div>'
+        f'<section class="section"><div class="wrap"><div class="cta-band reveal"><img class="cta-bg" src="/assets/media/custom-events-cta.webp" alt="" loading="lazy" decoding="async"><div><h2>{e(title)}</h2><p>{e(text)}</p></div>'
         f'<div class="actions"><a class="btn btn-gold btn-lg" href="/contact/">Get a free quote {icon("arrow")}</a>'
         f'<a class="btn btn-ghost btn-lg" href="tel:{SITE["phone_e164"]}">{icon("phone")} Call {SITE["phone_display"]}</a></div></div></div></section>'
     )
@@ -411,6 +442,7 @@ def head(meta: dict, path: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
+{f'<link rel="preload" as="image" href="/assets/media/{meta["video"]}.webp" fetchpriority="high">' if meta.get("video") else ""}
 <script>try{{var t=localStorage.getItem("crown-theme");t=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(meta["_schema"], ensure_ascii=False, separators=(",", ":"))}</script>
 </head>"""
@@ -484,14 +516,14 @@ def crumbs_html(crumbs: list[tuple[str, str]]) -> str:
 
 
 # ------------------------------------------------------------------ build
-ASSET_V = "1"
+ASSET_V = "2"
 # Set SITE_BASE=/crown-shisha to preview the site under a sub-path (it is then hidden from search engines).
 import os
 BASE_PATH = os.environ.get("SITE_BASE", "").rstrip("/")
 PLACEHOLDERS = {
     "stats": stats_html, "service_cards": service_cards, "flavour_grid": flavour_grid, "flavour_highlights": flavour_highlights,
     "packages": package_cards, "compare": compare_table, "planner": planner, "reviews": reviews_html, "areas": areas_html,
-    "faq_all": lambda: faq_group(None), "cta": cta, "hookah_art": lambda: HOOKAH_ART,
+    "faq_all": lambda: faq_group(None), "cta": cta, "hookah_art": lambda: HOOKAH_ART, "reel": reel, "video_toggle": video_toggle, "hero_video": lambda: video("hero", "hero-media", eager=True) + video_toggle(),
 }
 
 
@@ -500,6 +532,9 @@ def render_fragment(body: str) -> str:
         key = m.group(1)
         if key.startswith("icon:"):
             return icon(key[5:])
+        if key.startswith("video:"):
+            n, _, cls = key[6:].partition("|")
+            return video(n.strip(), cls.strip())
         if key.startswith("faq:"):
             return faq_mini(*[s.strip() for s in key[4:].split("|")])
         if key.startswith("cta:"):
@@ -534,7 +569,7 @@ def page_schema(meta: dict, path: str, body_html: str) -> dict:
     graph.append({
         "@type": meta.get("schema_type", "WebPage"), "@id": abs_url(path) + "#webpage", "url": abs_url(path), "name": meta["title"],
         "description": meta["description"], "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": ORG_ID}, "inLanguage": "en-CA",
-        "dateModified": TODAY, "primaryImageOfPage": {"@type": "ImageObject", "url": abs_url(meta.get("og", "/assets/img/og-default.png"))},
+        "dateModified": TODAY, "primaryImageOfPage": {"@type": "ImageObject", "url": abs_url(f'/assets/media/{meta["video"]}.webp' if meta.get("video") else meta.get("og", "/assets/img/og-default.png"))},
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".lead"]},
     })
     for extra in meta.get("schema", []):
@@ -569,8 +604,11 @@ def build() -> list[dict]:
         meta["_crumbs"] = crumbs
         hero = ""
         if meta.get("hero", True) and path != "/":
+            vid = meta.get("video")
             hero = (
-                f'<section class="page-hero"><div class="wrap">{crumbs_html(crumbs) if len(crumbs) > 1 else ""}'
+                f'<section class="page-hero{" page-hero-video" if vid else ""}">'
+                + (video(vid, "hero-media", eager=True) + video_toggle() if vid else "")
+                + f'<div class="wrap">{crumbs_html(crumbs) if len(crumbs) > 1 else ""}'
                 f'<span class="eyebrow">{e(meta.get("eyebrow", SITE["short_name"]))}</span>'
                 f'<h1>{meta.get("h1", e(meta["title"]))}</h1>'
                 f'{("<p class=\"lead\">" + meta["lead"] + "</p>") if meta.get("lead") else ""}'
@@ -580,7 +618,7 @@ def build() -> list[dict]:
         meta["_schema"] = page_schema(meta, path, body_html)
         doc = head(meta, path) + header(path) + body_html + footer()
         if BASE_PATH:
-            doc = re.sub(r'(href|src|action|content)="/(?!/)', rf'\1="{BASE_PATH}/', doc)
+            doc = re.sub(r'(href|src|action|content|poster)="/(?!/)', rf'\1="{BASE_PATH}/', doc)
             doc = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', doc).replace(
                 "window.CROWN={", 'window.CROWN={"base":"' + BASE_PATH + '",')
         dest = OUT / ("404.html" if path == "/404.html" else path.strip("/") + "/index.html" if path != "/" else "index.html")

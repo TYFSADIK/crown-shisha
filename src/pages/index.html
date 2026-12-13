@@ -6,9 +6,11 @@
   "changefreq": "weekly",
   "schema": [
     "faq:How do I book|What's included|Which areas|Is there an age"
-  ]
+  ],
+  "video": "hero"
 } -->
-<section class="hero">
+<section class="hero hero-video">
+  {{hero_video}}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Toronto &amp; GTA event catering</span>
@@ -25,9 +27,8 @@
         <li>{{icon:clock}} Bookings 7 days a week</li>
       </ul>
     </div>
-    <div class="hero-art reveal">
-      {{hookah_art}}
-      <div class="hero-card"><b>500+</b><span>events catered across the GTA, from intimate birthdays to large weddings</span></div>
+    <div class="hero-side">
+      <div class="hero-card reveal"><b>500+</b><span>events catered across the GTA, from intimate birthdays to large weddings</span></div>
     </div>
   </div>
 </section>
@@ -48,6 +49,17 @@
 </section>
 
 <section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Behind the scenes</span>
+      <h2>Crafted by hand, served with care</h2>
+      <p class="lead">Every shisha is prepared fresh at your event by a trained attendant, from the first coal to the last swap.</p>
+    </div>
+    {{reel}}
+  </div>
+</section>
+
+<section class="section section-alt">
   <div class="wrap split">
     <div class="reveal">
       <span class="eyebrow">Why Crown Shisha</span>
@@ -61,11 +73,10 @@
       </ul>
       <a class="more" href="/how-it-works/">See how it works {{icon:arrow}}</a>
     </div>
-    <div class="grid grid-2 reveal">
-      <div class="card"><div class="card-icon">{{icon:award}}</div><h3>5+ years</h3><p class="muted">of shisha service at events of every size.</p></div>
-      <div class="card"><div class="card-icon">{{icon:heart}}</div><h3>98%</h3><p class="muted">client satisfaction across our events.</p></div>
-      <div class="card"><div class="card-icon">{{icon:truck}}</div><h3>We come to you</h3><p class="muted">Homes, halls, estates and outdoor venues across the GTA.</p></div>
-      <div class="card"><div class="card-icon">{{icon:shield}}</div><h3>19+ only</h3><p class="muted">Responsible service. Our attendants check ID.</p></div>
+    <div class="media-stack reveal">
+      {{video:hookah-closeup|media-frame}}
+      <div class="float-chip chip-a">{{icon:award}}<span><b>5+ years</b> of event service</span></div>
+      <div class="float-chip chip-b">{{icon:shield}}<span><b>19+ only</b>, ID checked</span></div>
     </div>
   </div>
 </section>
