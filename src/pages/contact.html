@@ -1,0 +1,177 @@
+<!--page {
+  "path": "/contact/",
+  "title": "Book Shisha Catering: Free Quote",
+  "h1": "Get your free shisha catering quote",
+  "eyebrow": "Contact and booking",
+  "lead": "Tell us about your event in about two minutes. We'll reply with a tailored quote, usually the same day.",
+  "description": "Get a free shisha catering quote for your wedding, corporate event or party in Toronto and the GTA. Call +1 (647) 906-9995 or use the 2-minute booking form.",
+  "keywords": "book shisha catering Toronto, hookah catering quote, hire shisha for party GTA, contact Crown Shisha",
+  "crumbs": [
+    [
+      "Contact",
+      "/contact/"
+    ]
+  ],
+  "schema_type": "ContactPage",
+  "priority": 0.9
+} -->
+<section class="section">
+  <div class="wrap booking">
+    <form class="form-card" id="booking-form" action="mailto:bookcrownshisha@gmail.com" method="post" enctype="text/plain" novalidate>
+      <ol class="progress" aria-label="Booking steps">
+        <li class="current" aria-current="step">1. Event</li>
+        <li>2. Details</li>
+        <li>3. You</li>
+        <li>4. Send</li>
+      </ol>
+
+      <div class="step" data-step="1">
+        <h2>What are you celebrating?</h2>
+        <div class="fields">
+          <div class="field full">
+            <fieldset>
+              <legend>Event type</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="eventType" value="wedding" required><span>{{icon:heart}} Wedding</span></label>
+                <label class="choice"><input type="radio" name="eventType" value="corporate"><span>{{icon:building}} Corporate</span></label>
+                <label class="choice"><input type="radio" name="eventType" value="birthday"><span>{{icon:cake}} Birthday</span></label>
+                <label class="choice"><input type="radio" name="eventType" value="private"><span>{{icon:home}} Private party</span></label>
+                <label class="choice"><input type="radio" name="eventType" value="graduation"><span>{{icon:cap}} Graduation</span></label>
+                <label class="choice"><input type="radio" name="eventType" value="cultural"><span>{{icon:sparkles}} Cultural / religious</span></label>
+                <label class="choice"><input type="radio" name="eventType" value="other"><span>{{icon:gem}} Something else</span></label>
+              </div>
+            </fieldset>
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="date">Event date <span class="opt">(optional)</span></label>
+            <input type="date" id="date" name="date">
+          </div>
+          <div class="field">
+            <label for="time">Start time <span class="opt">(optional)</span></label>
+            <input type="time" id="time" name="time">
+          </div>
+          <div class="field">
+            <label for="guests">Number of guests</label>
+            <input type="number" id="guests" name="guests" min="1" max="5000" inputmode="numeric" required placeholder="e.g. 80">
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="hours">Hours of service <span class="opt">(optional)</span></label>
+            <select id="hours" name="hours">
+              <option value="">Not sure yet</option>
+              <option>2 hours</option><option>3 hours</option><option>4 hours</option><option>5 hours</option><option>6 hours</option><option>8 hours</option><option>Full day</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-nav"><span></span><button type="button" class="btn btn-gold" data-next>Next: details {{icon:arrow}}</button></div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <h2>Tell us about the setup</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="package">Package</label>
+            <select id="package" name="package">
+              <option value="unsure">Help me choose</option>
+              <option value="essential">Essential: 10 shishas, 4 hours</option>
+              <option value="premium">Premium: 15 shishas, 6 hours</option>
+              <option value="executive">Executive: 20 shishas, full day</option>
+            </select>
+            <p class="hint"><a href="/packages/#planner">Not sure? Try the planner</a></p>
+          </div>
+          <div class="field">
+            <label for="setting">Setting <span class="opt">(optional)</span></label>
+            <select id="setting" name="setting">
+              <option value="">Not sure yet</option>
+              <option>Outdoors / backyard / patio</option>
+              <option>Tent or covered outdoor area</option>
+              <option>Banquet hall or venue</option>
+              <option>Private home (indoors)</option>
+              <option>Office or corporate space</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="venue">Venue name or city</label>
+            <input type="text" id="venue" name="venue" required autocomplete="address-level2" placeholder="e.g. backyard in Mississauga, or the venue name">
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field full">
+            <label for="flavours-field">Flavours <span class="opt">(optional)</span></label>
+            <input type="text" id="flavours-field" name="flavours" placeholder="e.g. Double Apple, Gum Mint, or 'recommend for me'">
+            <p class="hint">Pick up to three on the <a href="/flavours/">flavour menu</a> with "Add to my mix" and they'll appear here.</p>
+          </div>
+          <div class="field full">
+            <label for="message">Anything else? <span class="opt">(optional)</span></label>
+            <textarea id="message" name="message" placeholder="Theme, timeline, parking or loading access, VIP area, questions..."></textarea>
+          </div>
+        </div>
+        <div class="form-nav"><button type="button" class="btn btn-ghost" data-prev>Back</button><button type="button" class="btn btn-gold" data-next>Next: your details {{icon:arrow}}</button></div>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <h2>How can we reach you?</h2>
+        <div class="fields">
+          <div class="field full">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" inputmode="email">
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" pattern="[0-9+()\-\s.]{10,}" placeholder="(647) 555-0123">
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field full">
+            <label for="source">How did you hear about us? <span class="opt">(optional)</span></label>
+            <select id="source" name="source">
+              <option value="">Choose one</option>
+              <option>Google search</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Friend or family</option><option>Attended an event we catered</option><option>Venue or planner</option><option>AI assistant (ChatGPT, Gemini, etc.)</option><option>Other</option>
+            </select>
+          </div>
+          <div class="sr-only" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <div class="form-nav"><button type="button" class="btn btn-ghost" data-prev>Back</button><button type="button" class="btn btn-gold" data-next>Review request {{icon:arrow}}</button></div>
+      </div>
+
+      <div class="step" data-step="4" hidden>
+        <h2>Review and send</h2>
+        <div class="summary"><dl id="summary-list"></dl></div>
+        <div class="field" style="margin-top:1.2rem">
+          <label class="choice" style="display:block"><input type="checkbox" id="agree" name="agree" required><span>{{icon:shield}} I confirm shisha will only be served to guests aged {{age}} or older.</span></label>
+        </div>
+        <div class="send-options">
+          <button type="submit" class="btn btn-gold btn-lg btn-block">{{icon:mail}} Send by email</button>
+          <button type="button" class="btn btn-ghost btn-block" id="send-whatsapp">{{icon:whatsapp}} Send on WhatsApp</button>
+          <button type="button" class="btn btn-ghost btn-block" id="copy-request">{{icon:copy}} Copy my request</button>
+        </div>
+        <p class="notice ok" id="sent-note" hidden>Your email app should now be open with everything filled in. Press <strong>send</strong> there to finish. If nothing opened, use "Copy my request" and email it to <a href="mailto:{{email}}">{{email}}</a>.</p>
+        <div class="form-nav"><button type="button" class="btn btn-ghost" data-prev>Back</button><span></span></div>
+      </div>
+      <noscript><p class="notice">The step-by-step form needs JavaScript. You can still call <a href="tel:{{tel}}">{{phone}}</a> or email <a href="mailto:{{email}}">{{email}}</a>.</p></noscript>
+    </form>
+
+    <aside>
+      <ul class="contact-list">
+        <li>{{icon:phone}}<div><b>Call or text</b><a href="tel:{{tel}}">{{phone}}</a></div></li>
+        <li>{{icon:whatsapp}}<div><b>WhatsApp</b><a href="{{whatsapp}}" target="_blank" rel="noopener">Message us on WhatsApp</a></div></li>
+        <li>{{icon:mail}}<div><b>Email</b><a href="mailto:{{email}}">{{email}}</a></div></li>
+        <li>{{icon:clock}}<div><b>Enquiry hours</b><span>{{hours}}</span></div></li>
+        <li>{{icon:pin}}<div><b>Service area</b><span>Toronto and the GTA. <a href="/service-areas/">See all areas</a></span></div></li>
+      </ul>
+      <div class="panel" style="margin-top:1rem">
+        <h3>What happens next?</h3>
+        <ol class="muted" style="padding-left:1.1rem;margin:0">
+          <li>We review your request and check availability.</li>
+          <li>We send a tailored quote and flavour suggestions.</li>
+          <li>You confirm, and your date is reserved.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</section>

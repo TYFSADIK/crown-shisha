@@ -1,0 +1,45 @@
+{
+  "name": "Crown Shisha Catering",
+  "short_name": "Crown Shisha",
+  "url": "https://crownshisha.ca",
+  "tagline": "Premium shisha catering for events across the Greater Toronto Area",
+  "description": "Crown Shisha Catering brings premium shisha service to corporate events, weddings, birthdays and private parties across Toronto and the GTA, with professional attendants, curated flavours, setup and cleanup.",
+  "phone_display": "+1 (647) 906-9995",
+  "phone_e164": "+16479069995",
+  "email_public": "book@crownshisha.ca",
+  "email_booking": "bookcrownshisha@gmail.com",
+  "hours_display": "Monday to Sunday, 9:00 AM to 11:00 PM",
+  "hours_schema": "Mo-Su 09:00-23:00",
+  "region": "Greater Toronto Area, Ontario, Canada",
+  "legal_age": 19,
+  "founded_note": "5+ years of event experience",
+  "stats": [
+    { "value": "500+", "label": "Events catered" },
+    { "value": "98%", "label": "Client satisfaction" },
+    { "value": "5+", "label": "Years of experience" },
+    { "value": "7 days", "label": "Booking support" }
+  ],
+  "areas": [
+    { "name": "Toronto", "note": "Downtown, Midtown, North York, Etobicoke, Scarborough and East York" },
+    { "name": "Mississauga", "note": "Square One, Port Credit, Meadowvale, Erin Mills and Streetsville" },
+    { "name": "Brampton", "note": "Downtown Brampton, Bramalea, Springdale and Mount Pleasant" },
+    { "name": "Vaughan", "note": "Woodbridge, Maple, Concord, Thornhill and Kleinburg" },
+    { "name": "Markham", "note": "Unionville, Cornell, Markville and Milliken" },
+    { "name": "Richmond Hill", "note": "Oak Ridges, Bayview Hill and Richmond Hill Centre" },
+    { "name": "Oakville", "note": "Downtown Oakville, Glen Abbey, Bronte and Joshua Creek" },
+    { "name": "Burlington", "note": "Downtown Burlington, Aldershot and Millcroft" },
+    { "name": "Pickering and Ajax", "note": "Pickering City Centre, Ajax waterfront and surrounding Durham neighbourhoods" },
+    { "name": "Oshawa and Whitby", "note": "Durham Region venues, halls and private homes" },
+    { "name": "Milton", "note": "Old Milton, Timberlea and Willmott" },
+    { "name": "Newmarket and Aurora", "note": "York Region homes, estates and banquet halls" }
+  ],
+  "nav": [
+    { "href": "/services/", "label": "Services" },
+    { "href": "/flavours/", "label": "Flavours" },
+    { "href": "/packages/", "label": "Packages" },
+    { "href": "/how-it-works/", "label": "How it works" },
+    { "href": "/reviews/", "label": "Reviews" },
+    { "href": "/faq/", "label": "FAQ" },
+    { "href": "/about/", "label": "About" }
+  ]
+}

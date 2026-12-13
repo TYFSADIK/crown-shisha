@@ -1,0 +1,68 @@
+<!--page {
+  "path": "/flavours/",
+  "title": "Shisha Flavour Menu: 12 Premium Flavours",
+  "h1": "The Crown Shisha flavour menu",
+  "eyebrow": "Curated collection",
+  "lead": "Twelve premium flavours across three collections, chosen to please every crowd. Filter, search and build your mix of up to three, and it'll be added to your booking request.",
+  "description": "Browse our shisha flavour menu: Double Apple Reserve, Premium Gum Mint, Luxury Rose 66, Signature Lady Killer and more. Filter, search and build your mix.",
+  "keywords": "shisha flavours, hookah flavours menu, best shisha flavours for parties, double apple shisha, gum mint hookah, rose shisha flavour, lady killer shisha",
+  "crumbs": [
+    [
+      "Flavours",
+      "/flavours/"
+    ]
+  ],
+  "schema": [
+    "menu",
+    "faq:Which flavours|Can I choose flavours|Do you offer seasonal"
+  ],
+  "priority": 0.9,
+  "changefreq": "weekly"
+} -->
+<section class="section">
+  <div class="wrap">
+    {{flavour_grid}}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head center reveal"><span class="eyebrow">The collections</span><h2>Three collections, one standard</h2></div>
+    <div class="grid grid-3">
+      <a class="card card-link reveal" href="/flavours/?collection=fruity" style="text-decoration:none;color:inherit"><div class="card-icon">{{icon:sparkles}}</div><h3>Fruity Elegance</h3><p class="muted">Bright, sweet and crowd-pleasing. The safest choice for mixed groups and first-timers.</p><span class="more">Show fruity flavours {{icon:arrow}}</span></a>
+      <a class="card card-link reveal" href="/flavours/?collection=mint" style="text-decoration:none;color:inherit"><div class="card-icon">{{icon:wind}}</div><h3>Mint &amp; Fresh</h3><p class="muted">Cool, clean and refreshing. Mint pairs with almost every other flavour on the menu.</p><span class="more">Show mint flavours {{icon:arrow}}</span></a>
+      <a class="card card-link reveal" href="/flavours/?collection=specialty" style="text-decoration:none;color:inherit"><div class="card-icon">{{icon:gem}}</div><h3>Specialty Blends</h3><p class="muted">Signature and heritage blends for guests who want something memorable.</p><span class="more">Show specialty blends {{icon:arrow}}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Flavour guide</span>
+      <h2>How to choose flavours for your crowd</h2>
+      <ul class="checks">
+        <li>{{icon:check}} <span><strong>Mixed or new crowd?</strong> Lead with Double Apple Reserve, Premium Gum Mint and Summer Harvest Watermelon.</span></li>
+        <li>{{icon:check}} <span><strong>Weddings and formal events:</strong> Luxury Rose 66 and Citrus Symphony feel elegant and smell beautiful.</span></li>
+        <li>{{icon:check}} <span><strong>Summer and outdoor events:</strong> Watermelon, Lemon Zest Mint and Lime &amp; Eucalyptus stay refreshing in the heat.</span></li>
+        <li>{{icon:check}} <span><strong>Seasoned shisha fans:</strong> Traditional Pan and Signature Lady Killer give them something special.</span></li>
+        <li>{{icon:check}} <span><strong>Add a mint to anything:</strong> Pure Spearmint Reserve brightens any fruit flavour.</span></li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <div class="card-icon">{{icon:gem}}</div>
+      <h3>Seasonal specials and custom blends</h3>
+      <p class="muted">Each flavour is sourced from premium suppliers and prepared for consistent quality. Ask about seasonal specials and custom combinations designed around your event's theme or colours.</p>
+      <a class="btn btn-gold" href="/contact/">Ask for a custom blend</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap-narrow">
+    <div class="section-head reveal"><span class="eyebrow">Flavour FAQ</span><h2>Flavour questions</h2></div>
+    {{faq:Which flavours|Can I choose flavours|Do you offer seasonal}}
+  </div>
+</section>
+
+{{cta:Found your favourites?|Send your mix with your booking request and we'll have it ready on the day.}}
