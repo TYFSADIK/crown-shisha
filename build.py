@@ -243,7 +243,7 @@ def compare_table() -> str:
             if v == "yes":
                 cells.append(f'<td{hl}><span class="yes">{icon("check")}<span class="sr-only">Included</span></span></td>')
             elif v == "no":
-                cells.append(f'<td{hl}><span class="no" aria-label="Not included">–</span></td>')
+                cells.append(f'<td{hl}><span class="no">Not included</span></td>')
             else:
                 cells.append(f"<td{hl}>{e(v)}</td>")
         rows.append(f'<tr><th scope="row">{e(r[0])}</th>{"".join(cells)}</tr>')
@@ -516,7 +516,7 @@ def crumbs_html(crumbs: list[tuple[str, str]]) -> str:
 
 
 # ------------------------------------------------------------------ build
-ASSET_V = "2"
+ASSET_V = "3"
 # Set SITE_BASE=/crown-shisha to preview the site under a sub-path (it is then hidden from search engines).
 import os
 BASE_PATH = os.environ.get("SITE_BASE", "").rstrip("/")

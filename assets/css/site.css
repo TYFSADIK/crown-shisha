@@ -126,10 +126,8 @@ ul, ol { padding-left: 1.2em; }
 .section { padding: clamp(4rem, 9vw, 7.5rem) 0; position: relative; }
 .section-alt { background: var(--surface); border-block: 1px solid var(--line); }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
-.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
 .section-head { max-width: 720px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .section-head.center { margin-inline: auto; text-align: center; }
-.section-head.center .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; }
 .lead { font-size: clamp(1.08rem, 1.6vw, 1.22rem); color: var(--text-2); }
 .muted { color: var(--text-3); }
 .gold { color: var(--gold); }
