@@ -173,11 +173,12 @@
     const data = () => Object.fromEntries(new FormData(form).entries());
     form.addEventListener("input", () => { const d = data(); delete d.website; store.set("crown-booking", d); });
 
-    const show = (i) => {
+    const show = (i, move = true) => {
       cur = i;
       steps.forEach((s, j) => { s.hidden = j !== i; });
       prog.forEach((p, j) => { p.classList.toggle("done", j < i); p.classList.toggle("current", j === i); if (j === i) p.setAttribute("aria-current", "step"); else p.removeAttribute("aria-current"); });
       if (i === steps.length - 1) buildSummary();
+      if (!move) return;
       const h = $("h2", steps[i]); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
       form.scrollIntoView({ behavior: "smooth", block: "start" });
     };
@@ -235,7 +236,7 @@
       try { await navigator.clipboard.writeText(`${subject()}\n\n${text()}`); toast("Request copied. Paste it into an email or message to us."); }
       catch { toast("Copy didn't work in this browser. Select the summary and copy it by hand."); }
     });
-    show(0);
+    show(0, false);
   }
 
   /* ---------- Background videos: play only on screen, respect motion and data preferences ---------- */

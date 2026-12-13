@@ -516,7 +516,7 @@ def crumbs_html(crumbs: list[tuple[str, str]]) -> str:
 
 
 # ------------------------------------------------------------------ build
-ASSET_V = "3"
+ASSET_V = "4"
 # Set SITE_BASE=/crown-shisha to preview the site under a sub-path (it is then hidden from search engines).
 import os
 BASE_PATH = os.environ.get("SITE_BASE", "").rstrip("/")
